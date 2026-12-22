@@ -1,0 +1,24 @@
+/* Keep taps at the current scale, including repeated quantity changes. */
+@media screen and (pointer: coarse), screen and (max-width: 768px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+  body { margin: 0; overflow-x: clip; }
+  body, button, a, input, select, textarea, label {
+    touch-action: manipulation;
+  }
+  /* Smaller form controls cause iPhone Safari to zoom on focus. */
+  :is(#app, #admin, #editor, #overlay) :is(input, select, textarea) {
+    font-size: 16px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .search input { flex: 1; width: 0; }
+  #app .tablebar select { width: clamp(88px, 27vw, 120px); }
+  #admin .datefilter input { padding-inline: 5px; }
+  #overlay .chosen textarea { line-height: 1.4; }
+  body:has(.overlay) { overflow: hidden; }
+  .overlay .sheet { overscroll-behavior: contain; }
+}
